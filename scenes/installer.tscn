@@ -1,0 +1,317 @@
+[gd_scene format=3 uid="uid://cvejd17s02y2w"]
+
+[ext_resource type="Script" uid="uid://ws51q02coi7x" path="res://scripts/installer.gd" id="1_script"]
+
+[sub_resource type="StyleBoxFlat" id="ButtonNormal"]
+bg_color = Color(0.95, 0.95, 0.95, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.68, 0.68, 0.68, 1)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
+
+[sub_resource type="StyleBoxFlat" id="ButtonHover"]
+bg_color = Color(0.88, 0.93, 0.98, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.42, 0.62, 0.82, 1)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
+
+[sub_resource type="SystemFont" id="Font_ui"]
+font_names = PackedStringArray("Segoe UI", "Arial", "Noto Sans")
+
+[sub_resource type="Theme" id="InstallerTheme"]
+default_font = SubResource("Font_ui")
+default_font_size = 15
+Button/colors/font_color = Color(0.12, 0.12, 0.12, 1)
+Button/colors/font_disabled_color = Color(0.52, 0.52, 0.52, 1)
+Button/colors/font_hover_color = Color(0.12, 0.12, 0.12, 1)
+Button/colors/font_pressed_color = Color(0.12, 0.12, 0.12, 1)
+Button/styles/disabled = SubResource("ButtonNormal")
+Button/styles/hover = SubResource("ButtonHover")
+Button/styles/normal = SubResource("ButtonNormal")
+Button/styles/pressed = SubResource("ButtonHover")
+Label/colors/font_color = Color(0.14, 0.14, 0.14, 1)
+RichTextLabel/colors/default_color = Color(0.22, 0.22, 0.22, 1)
+
+[sub_resource type="StyleBoxFlat" id="Background"]
+bg_color = Color(0.985, 0.985, 0.985, 1)
+
+[sub_resource type="StyleBoxFlat" id="ConsentPanelStyle"]
+content_margin_left = 14.0
+content_margin_top = 12.0
+content_margin_right = 14.0
+content_margin_bottom = 12.0
+bg_color = Color(0.995, 0.995, 0.995, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.68, 0.68, 0.68, 1)
+
+[sub_resource type="SystemFont" id="Font_consent_content"]
+font_names = PackedStringArray("Times New Roman")
+
+[sub_resource type="ButtonGroup" id="TermsChoiceGroup"]
+allow_unpress = true
+
+[sub_resource type="ButtonGroup" id="ConsentChoiceGroup"]
+allow_unpress = true
+
+[node name="Installer" type="Panel" unique_id=337982332]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = SubResource("InstallerTheme")
+theme_override_styles/panel = SubResource("Background")
+script = ExtResource("1_script")
+
+[node name="Header" type="ColorRect" parent="." unique_id=918201742]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 72.0
+grow_horizontal = 2
+mouse_filter = 2
+color = Color(0.23, 0.36, 0.53, 1)
+
+[node name="Title" type="Label" parent="." unique_id=637437862]
+layout_mode = 1
+offset_left = 30.0
+offset_top = 17.0
+offset_right = 850.0
+offset_bottom = 55.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 23
+text = "I Agree"
+vertical_alignment = 1
+
+[node name="PageTitle" type="Label" parent="." unique_id=220353921]
+layout_mode = 1
+offset_left = 34.0
+offset_top = 106.0
+offset_right = 865.0
+offset_bottom = 144.0
+theme_override_font_sizes/font_size = 21
+text = "Welcome to I Agree"
+vertical_alignment = 1
+
+[node name="PageText" type="RichTextLabel" parent="." unique_id=88667934]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 34.0
+offset_top = 160.0
+offset_right = -34.0
+offset_bottom = -127.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/normal_font_size = 15
+theme_override_styles/normal = SubResource("Background")
+bbcode_enabled = true
+text = "Read the service terms, then review the privacy choices before continuing.
+
+This is an educational simulation. It will not install software or collect personal information."
+
+[node name="TermsPanel" type="PanelContainer" parent="." unique_id=416811762]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 34.0
+offset_top = 160.0
+offset_right = -34.0
+offset_bottom = -133.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("ConsentPanelStyle")
+
+[node name="TermsText" type="RichTextLabel" parent="TermsPanel" unique_id=710100607]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_fonts/normal_font = SubResource("Font_consent_content")
+theme_override_font_sizes/normal_font_size = 12
+
+[node name="TermsChoices" type="HBoxContainer" parent="." unique_id=1128311116]
+visible = false
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 34.0
+offset_top = -121.0
+offset_right = -34.0
+offset_bottom = -87.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_constants/separation = 8
+
+[node name="Spacer" type="Control" parent="TermsChoices" unique_id=1991432558]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="TermsAccept" type="Button" parent="TermsChoices" unique_id=1670610226]
+custom_minimum_size = Vector2(86, 34)
+layout_mode = 2
+toggle_mode = true
+button_group = SubResource("TermsChoiceGroup")
+text = "Accept"
+
+[node name="TermsDecline" type="Button" parent="TermsChoices" unique_id=1754365699]
+custom_minimum_size = Vector2(86, 34)
+layout_mode = 2
+toggle_mode = true
+button_group = SubResource("TermsChoiceGroup")
+text = "Decline"
+
+[node name="ConsentList" type="VBoxContainer" parent="." unique_id=1212591803]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 34.0
+offset_top = 176.0
+offset_right = -34.0
+offset_bottom = -104.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 8
+
+[node name="PermissionPanel" type="PanelContainer" parent="ConsentList" unique_id=1641255459]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_styles/panel = SubResource("ConsentPanelStyle")
+
+[node name="PermissionText" type="RichTextLabel" parent="ConsentList/PermissionPanel" unique_id=1431783391]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_fonts/normal_font = SubResource("Font_consent_content")
+theme_override_font_sizes/normal_font_size = 16
+bbcode_enabled = true
+
+[node name="ConsentChoices" type="HBoxContainer" parent="ConsentList" unique_id=1865781233]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 8
+
+[node name="ConsentNote" type="RichTextLabel" parent="ConsentList/ConsentChoices" unique_id=1564963525]
+custom_minimum_size = Vector2(620, 34)
+layout_mode = 2
+theme_override_font_sizes/normal_font_size = 12
+theme_override_styles/normal = SubResource("Background")
+text = "Some information needed to run the service may still be collected. Declining an optional feature may make it unavailable."
+vertical_alignment = 1
+
+[node name="Spacer" type="Control" parent="ConsentList/ConsentChoices" unique_id=1288524683]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Accept" type="Button" parent="ConsentList/ConsentChoices" unique_id=532395012]
+custom_minimum_size = Vector2(86, 34)
+layout_mode = 2
+toggle_mode = true
+button_group = SubResource("ConsentChoiceGroup")
+text = "Accept"
+
+[node name="Decline" type="Button" parent="ConsentList/ConsentChoices" unique_id=1968054997]
+custom_minimum_size = Vector2(86, 34)
+layout_mode = 2
+toggle_mode = true
+button_group = SubResource("ConsentChoiceGroup")
+text = "Decline"
+
+[node name="Divider" type="HSeparator" parent="." unique_id=60210779]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -77.0
+offset_bottom = -72.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="PageNumber" type="Label" parent="." unique_id=629426988]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 34.0
+offset_top = -60.0
+offset_right = 200.0
+offset_bottom = -20.0
+grow_vertical = 0
+theme_override_colors/font_color = Color(0.45, 0.45, 0.45, 1)
+text = "Page 1 of 5"
+vertical_alignment = 1
+
+[node name="ConsentNumber" type="Label" parent="." unique_id=197144170]
+visible = false
+layout_mode = 1
+offset_left = 34.0
+offset_top = 146.0
+offset_right = 250.0
+offset_bottom = 166.0
+theme_override_colors/font_color = Color(0.45, 0.45, 0.45, 1)
+vertical_alignment = 1
+
+[node name="Back" type="Button" parent="." unique_id=830368898]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 34.0
+offset_top = -59.0
+offset_right = 130.0
+offset_bottom = -24.0
+grow_vertical = 0
+disabled = true
+text = "< Back"
+
+[node name="Next" type="Button" parent="." unique_id=191228715]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -234.0
+offset_top = -59.0
+offset_right = -138.0
+offset_bottom = -24.0
+grow_horizontal = 0
+grow_vertical = 0
+text = "Next >"
+
+[node name="Cancel" type="Button" parent="." unique_id=2096777470]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -130.0
+offset_top = -59.0
+offset_right = -34.0
+offset_bottom = -24.0
+grow_horizontal = 0
+grow_vertical = 0
+text = "Cancel"
